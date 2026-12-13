@@ -1,0 +1,7 @@
+#include "UniversityError.h"
+
+UniversityError::UniversityError(const std::string& msg) : message(msg) {}
+
+std::string UniversityError::what() const {
+    return message;
+}
