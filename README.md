@@ -1,18 +1,15 @@
-# سامانه مدیریت ثبت‌نام و اسکان ورودی‌های جدید (SRTTU 405) - فاز اول
+# SRTTU Lavizan University Intake System (405) - Phase 1
+Repository: https://github.com/Maehdi1899/SRTTU_Intake_405
 
-پروژه درس برنامه‌سازی پیشرفته (C++) - دانشگاه تربیت دبیر شهید رجایی تهران
+## Team Members & Task Division (Phase 1)
 
-## اعضای تیم و تقسیم کار (فاز اول)
- نام و نام خانوادگی | شماره دانشجویی | وظایف انجام 
- شده در فاز اول
+| Name | Student ID | Phase 1 Responsibilities |
 
-| :--- | :--- | :--- |
- 
-| UML رسم , 'Student' و 'UniversityError' , 'Major' پیاده سازی کلاس های  , Git ساخت مخزن| [4041231044] | [مهدی حیدری] |
 
-| و تست ('main.cpp') پیاده سازی منوی کنسول , 'UniversitySystem' و 'Section' پیاده سازی کلاس های | [4041231055] | [محمود دربندی نژاد] |
+| مهدی حیدری | 4041231044 | Git setup, `UniversityError`, `Major`, `Student`, and UML diagram |
+| محمود دربندی نژاد | 4041231055 | `Section`, `UniversitySystem`, `console/main.cpp`, and testing |
 
-## دستور کامپایل و اجرا
-```bash
+## Compile & Run
+
 g++ -Wall -Wextra -std=c++11 core/*.cpp console/main.cpp -o srttu_phase1
 ./srttu_phase1
