@@ -1,6 +1,8 @@
 #ifndef STUDENT_H
 #define STUDENT_H
 
+#include "Person.h"
+#include "Document.h"
 #include <string>
 #include <iostream>
 
@@ -15,33 +17,39 @@ enum Status {
     REJECTED
 };
 
-class Student {
+class Student : public Person {
 private:
-    std::string nationalId;
-    std::string fullName;
     Gender gender;
-    std::string phone;
     int rank;
     int majorCode;
+    bool wantsDorm;
     Status status;
     std::string studentId;
+    Document* docs[2];
 
 public:
     Student();
     Student(const std::string& nationalId, const std::string& fullName,
-            Gender gender, const std::string& phone, int rank, int majorCode);
+            Gender gender, const std::string& phone, int rank, int majorCode, bool wantsDorm);
 
-    std::string getNationalId() const;
-    std::string getFullName() const;
+    Student(const Student& other);
+    Student& operator=(const Student& other);
+    ~Student() override;
+
+    std::string getRole() const override;
+
     Gender getGender() const;
-    std::string getPhone() const;
     int getRank() const;
     int getMajorCode() const;
+    bool getWantsDorm() const;
     Status getStatus() const;
     std::string getStudentId() const;
 
-    void setFullName(const std::string& name);
-    void setPhone(const std::string& phone);
+    void setDocument(int type, const std::string& cardNumber, double gpa, int year);
+    bool hasAllDocuments() const;
+    bool areAllDocumentsValid() const;
+    std::string getDocumentsSummary() const;
+
     void confirm(const std::string& newStudentId);
     void reject();
 
